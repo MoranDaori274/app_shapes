@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Choose a shape</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 12px; color: #1d1d1f; background: transparent; }
+      h2 { margin: 0 0 4px; font-size: 18px; }
+      p.hint { margin: 0 0 12px; color: #666; font-size: 13px; }
+      .cards { display: flex; gap: 12px; flex-wrap: wrap; }
+      .card {
+        flex: 1 1 150px; max-width: 200px; border: 2px solid #e3e3e8; border-radius: 14px; padding: 12px;
+        background: #fff; cursor: pointer; text-align: center; transition: transform .15s, box-shadow .15s, border-color .15s;
+      }
+      .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+      .card.chosen { border-color: #2a5db0; box-shadow: 0 0 0 3px rgba(42,93,176,.25); }
+      .card svg { width: 120px; height: 120px; }
+      .card .name { font-weight: 600; margin-top: 6px; text-transform: capitalize; }
+      .card .what { font-size: 12px; color: #666; min-height: 32px; }
+      .card button {
+        margin-top: 8px; border: 0; border-radius: 8px; padding: 6px 14px; color: #fff; font-weight: 600; cursor: pointer;
+      }
+      #status { margin-top: 12px; font-size: 14px; min-height: 20px; }
+      #status .ok { color: #137a4f; } #status .bad { color: #b3261e; } #status .wait { color: #666; }
+      #status div { margin-top: 2px; }
+      .card.chosen::after {
+        content: "✓ chosen"; display: block; margin-top: 8px; font-weight: 700; color: #2a5db0;
+      }
+      .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      #expand {
+        border: 1px solid #c9c9d1; background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer;
+        font-size: 13px; color: #1d1d1f;
+      }
+      #expand:hover { background: #f1f1f5; }
+      /* The big view: the host's fullscreen, or (when the host shows apps inline only) the frame's full size. */
+      body.big { margin: 24px; }
+      body.big h2 { font-size: 28px; }
+      body.big .cards { gap: 24px; justify-content: center; }
+      body.big .card { max-width: 340px; padding: 24px; }
+      body.big .card svg { width: 240px; height: 240px; }
+      body.big .card .name { font-size: 22px; }
+      body.big .card .what { font-size: 15px; }
+      body.big .card button { font-size: 16px; padding: 10px 22px; }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <h2>Choose a shape</h2>
+      <button id="expand" title="Show the choices in a large view">⤢ Expand</button>
+    </div>
+    <p class="hint">Click a drawing or its button.</p>
+    <div class="cards">
+      <div class="card" data-shape="circle">
+        <svg viewBox="0 0 120 120">
+          <defs><radialGradient id="gc" cx="35%" cy="35%"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff7a3d"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="48" fill="url(#gc)" stroke="#d9531e" stroke-width="4"/>
+        </svg>
+        <div class="name">circle</div><div class="what">a round shape with no corners</div>
+        <button style="background:#ff7a3d">Choose circle</button>
+      </div>
+      <div class="card" data-shape="triangle">
+        <svg viewBox="0 0 120 120">
+          <defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ef0b8"/><stop offset="1" stop-color="#1fa36b"/></linearGradient></defs>
+          <polygon points="60,10 112,108 8,108" fill="url(#gt)" stroke="#137a4f" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="name">triangle</div><div class="what">three sides and three corners</div>
+        <button style="background:#1fa36b">Choose triangle</button>
+      </div>
+      <div class="card" data-shape="square">
+        <svg viewBox="0 0 120 120">
+          <defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c8ff"/><stop offset="1" stop-color="#6a3df0"/></linearGradient></defs>
+          <rect x="14" y="14" width="92" height="92" rx="6" fill="url(#gs)" stroke="#4a24c4" stroke-width="4"/>
+        </svg>
+        <div class="name">square</div><div class="what">four equal sides and four right angles</div>
+        <button style="background:#6a3df0">Choose square</button>
+      </div>
+    </div>
+    <div id="status"></div>
+    <script type="module" src="/src/mcp-app.ts"></script>
+  </body>
+</html>

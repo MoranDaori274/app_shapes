@@ -1,0 +1,39 @@
+{
+  "name": "app-shapes",
+  "displayName": "app_shapes",
+  "description": "Private VS Code extension for the app_shapes MCP shape-selection server",
+  "version": "2.1.0",
+  "publisher": "local-app-shapes",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "app_shapes",
+        "label": "app_shapes"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node ./scripts/build.cjs",
+    "package": "npm run build && npx @vscode/vsce package --allow-missing-repository",
+    "watch": "node ./scripts/build.cjs --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.5",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.27.2",
+    "typescript": "^5.9.3"
+  }
+}
